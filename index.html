@@ -139,7 +139,7 @@
               Volumen total de reservas
             </span>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
-              El hotel de Lisboa concentra casi el doble de reservas que el algarve
+              El hotel de Lisboa concentra casi el doble de reservas que el Algarve
             </h2>
           </div>
           <span class="text-xs font-mono text-muted bg-white border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
@@ -186,7 +186,7 @@
         </div>
 
         <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
-          Al observar unicamente las reservas reales, filtrando las cancelaciones, observamos que el hotel de la capital sigue liderando el número de reservas con respecto a el algarve, pero se cancela casi un 42% de las mismas frente a un 27,8% en el resort. 
+          Al observar unicamente las reservas reales, filtrando las cancelaciones, observamos que el hotel de la capital sigue liderando el número de reservas con respecto a el Algarve, pero se cancela casi un 42% de las mismas frente a un 27,8% en el resort. 
         </p>
 
         <!-- Contenedor SVG con fallback -->
@@ -261,7 +261,7 @@
         </div>
 
         <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
-          Al observar qué sucede con las estancias reales (no canceladas) entre hotel y origen, aparece un patrón claro en la duración de las estancias y que es revelador: dos modelos de viajes dependiendo del origen del viajero. <strong class="text-local font-semibold">El cliente portugués domina en las estancias cortas, de 1 a 3 días</strong> mientras que <strong class="text-intl font-semibold">el cliente extranjero domina en las largas (una semana) </strong>, sobre todo concentrándose en el algarve con dominio indiscutible del británico e irlandés.          
+          Al observar qué sucede con las estancias reales (no canceladas) entre hotel y origen, aparece un patrón claro en la duración de las estancias y que es revelador: dos modelos de viajes dependiendo del origen del viajero. <strong class="text-local font-semibold">El cliente portugués domina en las estancias cortas, de 1 a 3 días</strong> mientras que <strong class="text-intl font-semibold">el cliente extranjero domina en las largas (una semana) </strong>, sobre todo concentrándose en el Algarve con dominio indiscutible del británico e irlandés.          
         </p>
 
         <!-- Contenedor SVG con fallback -->
@@ -287,17 +287,103 @@
       </div>
     </section>
 
+    <!-- GRÁFICA 5 - ANTELACIÓN -->
+    <section id="escena-3" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-local/10 text-local text-xs font-bold uppercase tracking-wider mb-3">
+              Planificación de las reservas
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              Las vacaciones se planifican, las escapadas... no tanto
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-muted bg-white border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
+            hotel, duración, origen y antelación 
+          </span>
+        </div>
 
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          El <strong class="text-local font-semibold">mercado local </strong> realiza reservas sin tanta antelación en estancias cortas. Para el resort incluso en la misma semana (sólo 5 días). Sin emabargo el <strong class="text-intl font-semibold"> internacional </strong> reserva siempre con mayor antelación. Esto en realidad tiene sentido teniendo en cuenta que la movilidad es mayor con respecto al portugués.  
+        </p>
 
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden mb-6">
+          <img
+            src="escena3_mediana_antelacion.svg"
+            alt="Mediana de días de antelación (lead_time) por modelo de estancia y origen"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena3_mediana_antelacion.svg', 'Gráfico dumbbell comparando la mediana de días de antelación entre reservas locales (naranja) e internacionales (verde azulado)')"
+          >
+        </div>
 
+        <!-- Nota sobre el depósito -->
+        <div class="bg-slate-100/90 border-l-4 border-city rounded-r-xl p-4 sm:p-5 text-sm text-muted">
+          <strong class="font-semibold text-city uppercase text-xs tracking-wider block mb-1">Pago previo, variable depósito</strong>
+          Podría asumirse (y se asumió) que las estancias largas se pagan previamente para asegurar la reserva. Y así se analizó la variable depósito con las estancias efectivas descubriendo que <strong class="text-ink">más del 99% operan sin depósito en ambos hoteles </strong>. Por lo cual esta variable se descartó en todo el ejercicio. 
+
+        <div class="mt-6 flex justify-between items-center text-xs text-muted">
+          <a href="#escena-2" class="font-medium hover:text-ink">&larr; Anterior</a>
+          <a href="#escena-4" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Siguiente: Canal de venta &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!--GRÁFICA 6: MARKET SEGMENT -->
+    <section id="escena-4" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-city/10 text-city text-xs font-bold uppercase tracking-wider mb-3">
+              Por dónde se hace la reserva
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              Touroperadores vacacionales y plataformas online y reservas directas para las escapadas
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-muted bg-surface border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
+            market_segment (%)
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          Esta gráfica confirma la presencia de touroperadores mayoritariamente en las reservas de 7 días del resort (48%) frente a las de plataformas online que dominan las reservas en el hotel urbano para el mismo tipo de estancia.  
+        </p>
+
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-surface rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden">
+          <img
+            src="escena4_canal_venta.svg"
+            alt="Distribución porcentual de estancias efectivas por canal de venta, modelo y origen"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena4_canal_venta.svg', 'Barras apiladas al 100% comparando Online TA, Direct, Offline TA/TO y otros canales en escapadas vs vacaciones semanales')"
+          >
+        </div>
+        
+        <!-- Resumen -->
+        <div class="rounded-2xl bg-city text-white p-6 sm:p-8 lg:p-10 text-center shadow-md">
+          <p class="text-xs font-semibold uppercase tracking-widest text-white/70 mb-3">En resumen</p>
+          <p class="text-base sm:text-xl font-medium leading-relaxed max-w-3xl mx-auto">
+            El <strong>turismo local</strong> es más proclive a realizar escapadas de fin de semana de 1 a 3 días (noches de jueves a sábado), es menos habitual verlo realizar reservas de larga duración, ya sea tanto en Lisboa como en el Algarve. En contrapartida, el internacional es turismo más de resort, de temporadas de mayor duración (7 días) y planificadas. 
+            Casi la mitad de estas reservas se realizan a través de touroperador mientras que en zona urbana (Lisboa) tiene mayor predominio las plataformas digitales. 
+          </p>
+        </div>
+
+        <div class="mt-8 flex justify-between items-center text-xs text-muted">
+          <a href="#escena-4" class="font-medium hover:text-ink">&larr; Anterior</a>
+          <a href="#portada" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Volver al inicio &uarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Pie de página -->
   <footer class="bg-white border-t border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted text-center sm:text-left">
       <div>
-        <p class="font-semibold text-ink mb-1">Storytelling de Datos · Hotelería en Portugal</p>
-        <p>Fuente de los datos: Dataset público <code class="bg-slate-100 px-1.5 py-0.5 rounded">hotel_bookings</code> (City Hotel Lisboa &amp; Resort Hotel Algarve).</p>
+        <p class="font-semibold text-ink mb-1">Storytelling de Datos para PEC3 de la UOC · Hotel Bookings</p>
+        <p>Fuente de los datos: Dataset público <code class="bg-slate-100 px-1.5 py-0.5 rounded">hotel_bookings.cs</code></p>
       </div>
   </footer>
 
