@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dos Modelos de Cliente en la Hotelería Portuguesa | Storytelling de Datos</title>
+  <title>Portugueses vs. extranjeros, dos modelos diferente de viaje</title>
   <!-- Tipografía Inter desde Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +89,7 @@
 
   <main class="pt-16">
 
-    <!-- 1. PORTADA / INTRODUCCIÓN -->
+    <!-- INTRODUCCIÓN -->
     <section id="portada" class="scene-section min-h-[88vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 md:py-24 bg-white border-b border-slate-200/80">
       <div class="max-w-4xl mx-auto text-center">
         <!-- Etiquetas de los dos hoteles y paleta -->
@@ -104,20 +104,20 @@
         </div>
 
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.12] mb-8">
-          TÍTULO
+          Dos modelos de viaje: estancias cortas vs. estancias largas, portugueses vs. extranjeros  
         </h1>
-
-        <!-- Cita introductoria exacta solicitada -->
+      
+        <!-- BIG IDEA -->
         <blockquote class="relative max-w-3xl mx-auto text-left sm:text-center bg-surface border border-slate-200/90 rounded-2xl p-6 sm:p-8 mb-10">
           <div class="w-12 h-1 bg-gradient-to-r from-city to-resort rounded-full mx-auto mb-5"></div>
           <p class="text-base sm:text-lg lg:text-xl text-muted font-normal leading-relaxed">
-            Big Idea
+            Mientras el turismo internacional planifica sus vacaciones semanales con meses de antelación mayoritariamente a través de turoperadores y agencias, el turismo local sostiene las escapadas cortas y de última hora por agencias online o de forma directa, lo que exige estrategias comerciales diferenciadas entre viajeros portugueses, viajeros extranjeros y duración de la estancia
           </p>
         </blockquote>
 
         <!-- Leyenda cromática de referencia -->
         <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted mb-10">
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-local"></span> Mercado Local (PRT)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-local"></span> Mercado Local (Portugal)</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-intl"></span> Mercado Internacional</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-city"></span> Urbano (Lisboa)</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-resort"></span> Vacacional (Algarve)</span>
@@ -129,6 +129,165 @@
         </a>
       </div>
     </section>
+
+    <!-- GRÁFICO 1 — VOLUMEN TOTAL DE RESERVAS -->
+    <section id="escena-1a" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-city/10 text-city text-xs font-bold uppercase tracking-wider mb-3">
+              Volumen total de reservas
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              El hotel de Lisboa concentra casi el doble de reservas que el algarve
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-muted bg-white border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
+            Todas las reservas (sin filtrar canceladas)
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          Las reservas que maneja este estudio están comprendidas en un intervalo relativamente corto: entre julio de 2015 y agosto del 2017. El <strong class="text-city font-semibold">City Hotel (Lisboa)</strong> acumula un volumen total de reservas que duplica practicamente al del <strong class="text-resort font-semibold">Resort Hotel (Algarve)</strong>. ¿Significa esto que el viajero prefiere más un turismo urbano a un turismo de sol y playa en un resort?.
+        </p>
+
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden">
+          <img
+            src="escena1_volumen_hoteles.svg"
+            alt="Volumen total de reservas por hotel: City Hotel (Lisboa) vs Resort Hotel (Algarve)"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena1_volumen_hoteles.svg', 'Gráfico de barras horizontales: Volumen total de reservas por hotel (City Hotel ~66,4% vs Resort Hotel ~33,6%)')"
+          >
+        </div>
+
+        <div class="mt-6 flex justify-between items-center text-xs text-muted">
+          <span>Fuente: Dataset <code class="bg-slate-200/60 px-1.5 py-0.5 rounded">hotel_bookings.csv</code></span>
+          <a href="#escena-1b" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Siguiente: Estancias reales &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO 2 — ESTANCIAS REALES (SIN HABER SIDO CANCELADAS) -->
+    <section id="escena-1b" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-city/10 text-city text-xs font-bold uppercase tracking-wider mb-3">
+              Estancias reales: sin cancelaciones
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              Filtramos las cancelaciones de reservas y ¡Lisboa cae un 40%!
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-intl bg-intl/10 border border-intl/20 px-3 py-1.5 rounded-lg shrink-0">
+            is_canceled == 0
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          Al observar unicamente las reservas reales, filtrando las cancelaciones, observamos que el hotel de la capital sigue liderando el número de reservas con respecto a el algarve, pero se cancela casi un 42% de las mismas frente a un 27,8% en el resort. 
+        </p>
+
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-surface rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden">
+          <img
+            src="escena1b_estancias_reales.svg"
+            alt="Estancias efectivas (color) frente al volumen total registrado (gris)"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena1b_estancias_reales.svg', 'Comparativa en la misma escala: Estancias efectivas (color) superpuestas sobre la silueta gris del volumen total original')"
+          >
+        </div>
+
+        <div class="mt-6 flex justify-between items-center text-xs text-muted">
+          <a href="#escena-1a" class="font-medium hover:text-ink">&larr; Anterior</a>
+          <a href="#escena-1c" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Siguiente: Cancelaciones por origen &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!--GRÁFICO 3 — CANCELACIONES POR PAÍSES-->
+    <section id="escena-1c" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-local/10 text-local text-xs font-bold uppercase tracking-wider mb-3">
+              El gran insight de las cancelaciones
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              La gran sorpresa: más del 60% de todas las cancelaciones proviene del cliente portugués
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-local bg-local/10 border border-local/20 px-3 py-1.5 rounded-lg shrink-0">
+            is_canceled == 1
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          Al cruzar las cancelaciones por el origen del viajero, descubrimos que <strong class="text-local font-semibold">el cliente portugués concentra más del 60% de las cancelaciones totales</strong>. ¿Qué ocurre realmente en las reservas que no han sido canceladas entonces? 
+        </p>
+
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden mb-6">
+          <img
+            src="escena1c_cancelaciones_portugal.svg"
+            alt="Distribución del total de cancelaciones: Portugal vs Internacional"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena1c_cancelaciones_portugal.svg', 'Barras apiladas al 100% mostrando que Portugal supera ampliamente el umbral del 50% en el total de cancelaciones')"
+          >
+        </div>
+        <div class="mt-6 flex justify-between items-center text-xs text-muted">
+          <a href="#escena-1b" class="font-medium hover:text-ink">&larr; Anterior</a>
+          <a href="#escena-2" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Siguiente: Duración y origen &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!--GRÁFICA 4 — DURACIÓN Y ORIGEN -->
+    <section id="escena-2" class="scene-section py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-intl/10 text-intl text-xs font-bold uppercase tracking-wider mb-3">
+              Segundo insight: el patrón
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+              Dos modelos de viaje: el portugués domina las escapadas cortas y el extranjero la semana completa
+            </h2>
+          </div>
+          <span class="text-xs font-mono text-muted bg-surface border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
+            hotel, duracion y origen
+          </span>
+        </div>
+
+        <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed mb-8">
+          Al observar qué sucede con las estancias reales (no canceladas) entre hotel y origen, aparece un patrón claro en la duración de las estancias y que es revelador: dos modelos de viajes dependiendo del origen del viajero. <strong class="text-local font-semibold">El cliente portugués domina en las estancias cortas, de 1 a 3 días</strong> mientras que <strong class="text-intl font-semibold">el cliente extranjero domina en las largas (una semana) </strong>, sobre todo concentrándose en el algarve con dominio indiscutible del británico e irlandés.          
+        </p>
+
+        <!-- Contenedor SVG con fallback -->
+        <div class="scene-card bg-surface rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-8 overflow-hidden">
+          <img
+            src="escena2_duracion_pais_hotel.svg"
+            alt="Estancias efectivas por duración, tipo de hotel y origen con escala compartida"
+            class="w-full h-auto rounded-lg"
+            onerror="handleImgFallback(this, 'escena2_duracion_pais_hotel.svg', 'Barras apiladas de estancias efectivas (1 a 8+ noches) por origen geográfico comparando City Hotel y Resort Hotel con escala Y compartida')"
+          >
+        </div>
+
+        <!-- Nota  -->
+        <div class="bg-amber-50/70 border-l-4 border-local rounded-r-xl p-4 sm:p-5 text-sm text-ink/90">
+          <strong class="font-semibold text-local uppercase text-xs tracking-wider block mb-1">Nota sobre el origen</strong>
+          Se visualizan los países con más de 1000 reservas realizadas, y se distribuyen en los cuatro grupos representados en la gráfica para mejor visualizado.   
+        </div>
+
+        <div class="mt-6 flex justify-between items-center text-xs text-muted">
+          <a href="#escena-1c" class="font-medium hover:text-ink">&larr; Anterior</a>
+          <a href="#escena-3" class="font-semibold text-city hover:underline inline-flex items-center gap-1">Siguiente: Antelación &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+
 
 
   </main>
