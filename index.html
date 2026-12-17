@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dos Modelos de Cliente en la Hotelería Portuguesa | Storytelling de Datos</title>
+  <!-- Tipografía Inter desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            city: '#3B4D61',      // Azul pizarra urbano (Lisboa)
+            resort: '#E07A5F',    // Coral terracota veraniego (Algarve)
+            local: '#D95F02',     // Naranja énfasis (Portugal / PRT)
+            intl: '#1B9E77',      // Verde azulado (Internacional)
+            ink: '#1F2933',       // Texto principal
+            muted: '#52606D',     // Texto secundario
+            surface: '#F8FAFC',   // Fondo editorial claro
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos complementarios para barra de progreso y transiciones suaves */
+    #progress-bar {
+      transition: width 0.15s ease-out;
+    }
+    .nav-link.active {
+      color: #1F2933;
+      background-color: #E2E8F0;
+      font-weight: 600;
+    }
+    .scene-card {
+      box-shadow: 0 4px 20px -2px rgba(31, 41, 51, 0.05), 0 2px 6px -1px rgba(31, 41, 51, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-surface text-ink font-sans antialiased selection:bg-city selection:text-white">
+
+  <!-- Barra de navegación fija superior con indicador de progreso -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <!-- Barra de progreso de lectura -->
+    <div class="w-full h-1 bg-slate-100">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-city via-local to-resort" style="width: 0%;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Identificador del proyecto -->
+      <a href="#portada" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="flex h-3 w-3 relative">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-city -left-0.5"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-resort left-1.5 opacity-90"></span>
+        </span>
+        <span class="text-sm font-bold tracking-tight text-ink hidden sm:inline">Hotel Bookings · Story</span>
+      </a>
+
+      <!-- Enlaces de navegación por escena (scroll horizontal en móvil) -->
+      <nav aria-label="Escenas" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+        <a href="#escena-1a" data-target="escena-1a" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">1A · Volumen</a>
+        <a href="#escena-1b" data-target="escena-1b" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">1B · Reales</a>
+        <a href="#escena-1c" data-target="escena-1c" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">1C · Cancelaciones</a>
+        <a href="#escena-2" data-target="escena-2" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">2 · Duración</a>
+        <a href="#escena-3" data-target="escena-3" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">3 · Antelación</a>
+        <a href="#escena-4" data-target="escena-4" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">4 · Canal</a>
+        <a href="#escena-5" data-target="escena-5" class="nav-link px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-slate-100 transition whitespace-nowrap">5 · Estrategia</a>
+      </nav>
+
+      <!-- Botones Anterior / Siguiente -->
+      <div class="hidden md:flex items-center gap-1.5 shrink-0">
+        <button id="btn-prev" onclick="navigateScene(-1)" title="Escena anterior" class="p-2 rounded-lg border border-slate-200 text-muted hover:text-ink hover:bg-slate-100 disabled:opacity-35 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="btn-next" onclick="navigateScene(1)" title="Siguiente escena" class="p-2 rounded-lg border border-slate-200 text-muted hover:text-ink hover:bg-slate-100 disabled:opacity-35 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16">
+
+    <!-- 1. PORTADA / INTRODUCCIÓN -->
+    <section id="portada" class="scene-section min-h-[88vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 md:py-24 bg-white border-b border-slate-200/80">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Etiquetas de los dos hoteles y paleta -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 mb-8">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-city/10 text-city text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2.5 h-2.5 rounded-full bg-city"></span> City Hotel (Lisboa)
+          </span>
+          <span class="text-slate-300 text-sm">vs.</span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-resort/10 text-resort text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2.5 h-2.5 rounded-full bg-resort"></span> Resort Hotel (Algarve)
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.12] mb-8">
+          TÍTULO
+        </h1>
+
+        <!-- Cita introductoria exacta solicitada -->
+        <blockquote class="relative max-w-3xl mx-auto text-left sm:text-center bg-surface border border-slate-200/90 rounded-2xl p-6 sm:p-8 mb-10">
+          <div class="w-12 h-1 bg-gradient-to-r from-city to-resort rounded-full mx-auto mb-5"></div>
+          <p class="text-base sm:text-lg lg:text-xl text-muted font-normal leading-relaxed">
+            Big Idea
+          </p>
+        </blockquote>
+
+        <!-- Leyenda cromática de referencia -->
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted mb-10">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-local"></span> Mercado Local (PRT)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-intl"></span> Mercado Internacional</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-city"></span> Urbano (Lisboa)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-resort"></span> Vacacional (Algarve)</span>
+        </div>
+
+        <a href="#escena-1a" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-city hover:bg-ink text-white font-semibold text-sm shadow-sm transition">
+          Comenzar recorrido
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-white border-t border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted text-center sm:text-left">
+      <div>
+        <p class="font-semibold text-ink mb-1">Storytelling de Datos · Hotelería en Portugal</p>
+        <p>Fuente de los datos: Dataset público <code class="bg-slate-100 px-1.5 py-0.5 rounded">hotel_bookings</code> (City Hotel Lisboa &amp; Resort Hotel Algarve).</p>
+      </div>
+  </footer>
+
+  <!-- Lógica de fallback visual, barra de progreso y navegación activa -->
+  <script>
+    // 1. Fallback elegante si el archivo .svg local aún no está en la misma carpeta
+    function handleImgFallback(imgEl, filename, description) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'w-full min-h-[240px] sm:min-h-[300px] rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/80 flex flex-col items-center justify-center p-6 text-center gap-3';
+      wrapper.innerHTML = `
+        <div class="w-12 h-12 rounded-full bg-slate-200/80 flex items-center justify-center text-slate-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+          </svg>
+        </div>
+        <p class="text-sm font-semibold text-ink">Esperando gráfico exportado de R</p>
+        <code class="text-xs font-mono bg-white border border-slate-200 text-city px-3 py-1 rounded-md shadow-xs">${filename}</code>
+        <p class="text-xs text-muted max-w-md leading-relaxed">${description}</p>
+      `;
+      imgEl.replaceWith(wrapper);
+    }
+
+    // 2. Gestión de navegación por escenas (scroll, barra de progreso y botones Anterior/Siguiente)
+    const sectionIds = [
+      'portada',
+      'escena-1a',
+      'escena-1b',
+      'escena-1c',
+      'escena-2',
+      'escena-3',
+      'escena-4',
+      'escena-5'
+    ];
+    let currentIndex = 0;
+
+    function updateProgressAndNav() {
+      // Barra de progreso superior
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('progress-bar').style.width = progress + '%';
+
+      // Detectar sección visible
+      const viewportMiddle = scrollTop + window.innerHeight * 0.35;
+      sectionIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const bottom = top + el.offsetHeight;
+          if (viewportMiddle >= top && viewportMiddle < bottom) {
+            currentIndex = idx;
+          }
+        }
+      });
+
+      // Resaltar enlace activo en la barra superior
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-target') === sectionIds[currentIndex]);
+      });
+
+      // Habilitar/deshabilitar flechas
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      if (prevBtn) prevBtn.disabled = currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentIndex === sectionIds.length - 1;
+    }
+
+    function navigateScene(direction) {
+      const nextIdx = Math.min(sectionIds.length - 1, Math.max(0, currentIndex + direction));
+      const targetEl = document.getElementById(sectionIds[nextIdx]);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('scroll', updateProgressAndNav, { passive: true });
+    window.addEventListener('resize', updateProgressAndNav);
+    window.addEventListener('load', updateProgressAndNav);
+  </script>
+</body>
+</html>
